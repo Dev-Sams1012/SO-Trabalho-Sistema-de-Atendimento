@@ -79,10 +79,13 @@ static int ler_saida(int *valores, int maximo) {
   FILE *arquivo = fopen(ARQUIVO_SAIDA, "r");
   VERIFICAR(arquivo != NULL);
 
+  char linha[128];
   int quantidade = 0;
-  while (quantidade < maximo &&
-         fscanf(arquivo, "%d", &valores[quantidade]) == 1)
-    quantidade++;
+  while (quantidade < maximo && fgets(linha, sizeof linha, arquivo) != NULL) {
+    if (linha[0] < '0' || linha[0] > '9')
+      continue; // linha de separador, nao eh um PID
+    valores[quantidade++] = atoi(linha);
+  }
 
   fclose(arquivo);
   return quantidade;

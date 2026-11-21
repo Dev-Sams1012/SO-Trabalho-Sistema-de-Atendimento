@@ -67,6 +67,9 @@ int main(void) {
       continue;
     }
 
+    if (quantidade > 0)
+      fprintf(stderr, "--- lote de %d PIDs ---\n", quantidade);
+
     for (int i = 0; i < quantidade; i++)
       printf("%d\n", (int)pids[i]);
     fflush(stdout);
