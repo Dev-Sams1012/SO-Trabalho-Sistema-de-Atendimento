@@ -42,8 +42,10 @@ $(BIN_ATENDIMENTO): $(OBJ_MAIN) $(OBJ_MODULOS)
 $(BIN_ANALISTA): $(OBJ_ANALISTA) $(DIR_BUILD)/modulos/lng/lng.o $(DIR_BUILD)/modulos/semaforo/semaforo.o
 	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
+# Cliente ligado estaticamente: sem carregar a libc dinamica a cada execve,
+# cada cliente nasce mais rapido (o codigo-fonte continua o mesmo).
 $(BIN_CLIENTE): $(OBJ_CLIENTE)
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
+	$(CC) $(CFLAGS) -static $^ -o $@ $(LDLIBS)
 
 # Regra generica de compilacao: qualquer .c vira build/<mesmo caminho>.o
 $(DIR_BUILD)/%.o: %.c

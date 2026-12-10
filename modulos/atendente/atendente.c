@@ -64,7 +64,7 @@ void atendente_thread(void *argumento) {
     if (proximo == NULL) {
       if (atendimento->recepcao_terminou)
         break;
-      escalonador_ceder();
+      escalonador_ceder_ocioso();
       continue;
     }
 

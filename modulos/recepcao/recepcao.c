@@ -59,7 +59,7 @@ void recepcao_thread(void *argumento) {
          (atendimento->n == 0 || atendimento->criados < atendimento->n)) {
     // Fila com 100 esperando: pausa a criacao ate abrir espaco.
     if (fila_cheia(&atendimento->fila)) {
-      escalonador_ceder();
+      escalonador_ceder_ocioso();
       continue;
     }
 

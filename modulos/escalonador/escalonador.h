@@ -22,6 +22,12 @@ void escalonador_executar(void);
 // Chamada por uma thread para devolver a CPU ao escalonador (troca de contexto)
 void escalonador_ceder(void);
 
+// Igual a escalonador_ceder, mas avisa que a thread so esta esperando algo
+// (fila vazia, processo, semaforo, teclado). Se todas as threads cederem assim
+// numa mesma volta, o escalonador dorme ate um filho mudar de estado (SIGCHLD)
+// ou ate 1 ms, em vez de fazer espera ocupada.
+void escalonador_ceder_ocioso(void);
+
 // Espera um semaforo abrir SEM bloquear o processo inteiro: enquanto o
 // semaforo estiver fechado, cede a CPU para as outras threads.
 // Retorna 0 se adquiriu o semaforo ou -1 em caso de erro (errno preenchido).

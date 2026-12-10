@@ -70,6 +70,6 @@ void teclado_thread(void *argumento) {
         break; // sem teclado: so SIGINT/SIGTERM encerram
     }
 
-    escalonador_ceder();
+    escalonador_ceder_ocioso();
   }
 }
